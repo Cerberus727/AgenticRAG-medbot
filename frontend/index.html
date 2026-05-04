@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agentic RAG | Self-Learning Strategy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js for visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <header class="glass-header">
+        <div class="logo">
+          <div class="logo-icon">🧠</div>
+          <h1>Agentic RAG <span class="badge">Self-Learning</span></h1>
+        </div>
+        <div class="stats-pill">
+          <span class="pulse-dot"></span> API Active &bull; <span id="epsilon-display">ε: 0.00</span>
+        </div>
+      </header>
+
+      <main class="dashboard-grid">
+        <!-- Left Column: Chat Interface -->
+        <section class="chat-section glass-panel">
+          <div class="panel-header">
+            <h2>Medical Query Interface</h2>
+          </div>
+          
+          <div class="chat-history" id="chat-history">
+            <div class="message system-msg">
+              <div class="msg-avatar">🤖</div>
+              <div class="msg-content">
+                Hello! I am a self-learning medical AI. I dynamically route your queries to the best retrieval strategy based on reinforcement learning. Ask me a medical question.
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-input-container">
+            <form id="chat-form">
+              <input type="text" id="query-input" placeholder="e.g. What are the diagnostic criteria for type 2 diabetes?" required autocomplete="off" />
+              <button type="submit" id="send-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Right Column: Agent Brain Visualization -->
+        <section class="brain-section">
+          
+          <!-- Agent Thought Process -->
+          <div class="thought-process glass-panel">
+            <div class="panel-header">
+              <h2>Agent Thought Process</h2>
+            </div>
+            <div class="process-steps" id="process-steps">
+              <div class="step" id="step-classify">
+                <div class="step-icon">🔍</div>
+                <div class="step-info">
+                  <div class="step-title">1. Classification</div>
+                  <div class="step-desc">Awaiting query...</div>
+                </div>
+              </div>
+              <div class="step" id="step-route">
+                <div class="step-icon">🔀</div>
+                <div class="step-info">
+                  <div class="step-title">2. Routing</div>
+                  <div class="step-desc">Selecting strategy via ε-greedy...</div>
+                </div>
+              </div>
+              <div class="step" id="step-evaluate">
+                <div class="step-icon">⚖️</div>
+                <div class="step-info">
+                  <div class="step-title">3. Evaluation</div>
+                  <div class="step-desc">LLM-as-a-Judge scoring...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q-Table Heatmap -->
+          <div class="q-table-view glass-panel">
+            <div class="panel-header">
+              <h2>Learned Policy (Q-Table)</h2>
+              <button id="refresh-stats" class="icon-btn" title="Refresh">↻</button>
+            </div>
+            <div class="chart-container">
+              <canvas id="qTableChart"></canvas>
+            </div>
+            <div class="q-table-footer">
+              <small>X-axis: Strategy | Y-axis: Query Type | Color: Q-Value (Preference)</small>
+            </div>
+          </div>
+
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+    <link rel="stylesheet" href="/src/style.css">
+  </body>
+</html>

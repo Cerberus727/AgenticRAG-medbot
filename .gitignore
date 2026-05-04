@@ -1,0 +1,8 @@
+.env
+*.pdf
+database/
+venv/
+__pycache__/
+node_modules/
+.langchain.db
+*.pkl
